@@ -2,6 +2,11 @@ package com.example.demo_mpv.bean;
 
 
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.TableField;
+
+import javax.validation.constraints.DecimalMin;
+import javax.validation.constraints.NotBlank;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -22,9 +27,11 @@ public class CashBox {
     private Long id;
 
     /** 箱号，对应 box_no */
+    @NotBlank(message = "箱号不能为空")
     private String boxNo;
 
     /** 所属客户，对应 customer */
+    @DecimalMin(value = "0", message = "金额不能为负数")
     private String customer;
 
     /** 金额(元)，对应 amount，必须用 BigDecimal 保证精度 */
@@ -129,9 +136,11 @@ public class CashBox {
     private String status;
 
     /** 最近更新时间，对应 update_time */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
 
     /** 创建时间，对应 create_time（如果表里有就加，没有可删） */
+    @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime;
     private Integer deleted;
     public Integer getDeleted() {

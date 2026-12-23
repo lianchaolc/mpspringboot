@@ -170,3 +170,11 @@ SQL 日志
 
 需要的话，我可以直接给你这几个类的完整代码（Result、GlobalExceptionHandler、MetaObjectHandler 等），你复制进去就能用。
 
+
+
+
+
+##########
+分布式事务：跨库/跨服务的一致性保障
+先明确一点：你现在的 CashBoxController 只操作一个数据库，用 Spring 的 @Transactional（本地事务）就够了。分布式事务是“跨多个数据库/服务”时才需要的东西。
+

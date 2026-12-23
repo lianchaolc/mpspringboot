@@ -35,6 +35,7 @@ public class CashBoxController {
      * 4. MyBatis-Plus：service.save(entity) 一行完成 INSERT
      * 5. 自动填充：create_time/update_time 由 MetaObjectHandler 自动写入
      */
+
     @PostMapping("/add")
     public Map<String, Object> add(@RequestBody CashBox cashBox) {
 
