@@ -160,20 +160,20 @@ public class CashBoxController {
 //     * 3. 可优化：用 selectMaps + GROUP BY 一次 SQL 查出各状态数量
 //     * 4. 也可加 Redis 缓存统计结果，设置短 TTL
 //     */
-//    @GetMapping("/stats")
-//    public Map<String, Object> stats() {
-//        long total = cashBoxService.count();
-//        long inCount = cashBoxService.lambdaQuery().eq(CashBox::getStatus, "in").count();
-//        long transitCount = cashBoxService.lambdaQuery().eq(CashBox::getStatus, "transit").count();
-//        long outCount = cashBoxService.lambdaQuery().eq(CashBox::getStatus, "out").count();
-//
-//        Map<String, Object> data = new HashMap<>();
-//        data.put("total", total);
-//        data.put("in", inCount);
-//        data.put("transit", transitCount);
-//        data.put("out", outCount);
-//        return result(200, "统计成功", data);
-//    }
+    @GetMapping("/stats")
+    public Map<String, Object> stats() {
+        long total = cashBoxService.count();
+        long inCount = cashBoxService.lambdaQuery().eq(CashBox::getStatus, "in").count();
+        long transitCount = cashBoxService.lambdaQuery().eq(CashBox::getStatus, "transit").count();
+        long outCount = cashBoxService.lambdaQuery().eq(CashBox::getStatus, "out").count();
+
+        Map<String, Object> data = new HashMap<>();
+        data.put("total", total);
+        data.put("in", inCount);
+        data.put("transit", transitCount);
+        data.put("out", outCount);
+        return result(200, "统计成功", data);
+    }
 //
 //    // ======================== 统一返回工具 ========================
 //    /**
